@@ -30,7 +30,7 @@ class GeoMatcher
             return false;
         }
 
-        if ($ip === $matchPattern) {
+        if ($this->isSameIp($ip, $matchPattern)) {
             return true;
         }
 
@@ -67,6 +67,19 @@ class GeoMatcher
     public function matchByContinentCode(string $ip, string $continentCode): bool
     {
         return $this->isEqual($this->geoLookup->lookup($ip)['continent'], $continentCode);
+    }
+
+    private function isSameIp(string $ip, string $pattern): bool
+    {
+        if ($ip === $pattern) {
+            return true;
+        }
+
+        if (filter_var($ip, FILTER_VALIDATE_IP) === false || filter_var($pattern, FILTER_VALIDATE_IP) === false) {
+            return false;
+        }
+
+        return inet_pton($ip) === inet_pton($pattern);
     }
 
     private function isEqual(string $value, string $pattern): bool
