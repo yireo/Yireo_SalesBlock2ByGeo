@@ -6,7 +6,6 @@
         "Magento_Config",
         "Magento_Directory",
         "Magento_Store",
-        "Magento_Ui",
         "Yireo_SalesBlock2"
     ],
     "phpcs_severity": "6",
@@ -48,23 +47,23 @@
     "config": [
         {
             "path": "salesblock/settings/geoip_country_database",
-            "label": " > GeoIP v2 country database file",
+            "label": "Settings > GeoIP v2 country database file",
             "description": ""
         },
         {
             "path": "salesblock/settings/trusted_proxies",
-            "label": " > Trusted proxies",
+            "label": "Settings > Trusted proxies",
             "description": ""
         },
         {
             "path": "salesblock/settings/geoip",
-            "label": " > GeoIP support",
+            "label": "Settings > GeoIP support",
             "description": ""
         }
     ],
     "tests": {
-        "unit": 11,
-        "integration": 2,
-        "functional": 0
+        "unit": 24,
+        "integration": 15,
+        "functional": 4
     }
 }
