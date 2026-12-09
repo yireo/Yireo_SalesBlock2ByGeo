@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1] - 08 December 2026
+### Fixed
+- Exact IPv6 address rules now match the visitor IP in any notation (for instance `2001:DB8::1` or `2001:0db8:0:0:0:0:0:1` now matches `2001:db8::1`)
+
 ## [3.0.0] - 25 November 2026
 ### Added
 - Three-letter country codes and continent rules now work with a GeoIP2 database, which is preferred over GeoIP v1
