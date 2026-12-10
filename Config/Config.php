@@ -3,6 +3,7 @@
 namespace Yireo\SalesBlock2ByGeo\Config;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Store\Model\ScopeInterface;
 
 class Config
 {
@@ -14,7 +15,10 @@ class Config
     public function getCountryDatabase(): string
     {
         return trim(
-            (string)$this->scopeConfig->getValue('salesblock/settings/geoip_country_database'),
+            (string)$this->scopeConfig->getValue(
+                'salesblock/settings/geoip_country_database',
+                ScopeInterface::SCOPE_STORE
+            ),
             " \f\n\r\t\v\x00"
         );
     }
@@ -24,7 +28,10 @@ class Config
      */
     public function getTrustedProxies(): array
     {
-        $value = (string)$this->scopeConfig->getValue('salesblock/settings/trusted_proxies');
+        $value = (string)$this->scopeConfig->getValue(
+            'salesblock/settings/trusted_proxies',
+            ScopeInterface::SCOPE_STORE
+        );
         $proxies = [];
         foreach ((array)preg_split('/[\s,;]+/', $value) as $proxy) {
             $proxy = trim((string)$proxy, " \f\n\r\t\v\x00");

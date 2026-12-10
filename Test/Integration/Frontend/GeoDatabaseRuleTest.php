@@ -7,6 +7,7 @@ use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Exception\NotFoundException;
 use Magento\Framework\Filesystem;
 use Magento\TestFramework\Helper\Bootstrap;
+use Magento\Store\Model\ScopeInterface;
 use Magento\TestFramework\ObjectManager;
 use PHPUnit\Framework\TestCase;
 use Yireo\SalesBlock2\Api\RuleRepositoryInterface;
@@ -41,6 +42,11 @@ class GeoDatabaseRuleTest extends TestCase
         $scopeConfig = $this->objectManager->get(MutableScopeConfigInterface::class);
         $scopeConfig->setValue('salesblock/settings/enabled', 1);
         $scopeConfig->setValue('salesblock/settings/geoip_country_database', self::DATABASE);
+        $scopeConfig->setValue(
+            'salesblock/settings/geoip_country_database',
+            self::DATABASE,
+            ScopeInterface::SCOPE_STORE
+        );
     }
 
     protected function tearDown(): void

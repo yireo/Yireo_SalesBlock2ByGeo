@@ -5,6 +5,7 @@ namespace Yireo\SalesBlock2ByGeo\Test\Integration\Utils;
 use Magento\Framework\App\Config\MutableScopeConfigInterface;
 use Magento\Framework\App\Request\Http as HttpRequest;
 use Magento\Framework\App\RequestInterface;
+use Magento\Store\Model\ScopeInterface;
 use Magento\TestFramework\Helper\Bootstrap;
 use PHPUnit\Framework\TestCase;
 use Yireo\SalesBlock2ByGeo\Utils\CurrentIp;
@@ -37,8 +38,9 @@ class CurrentIpTest extends TestCase
     public function testForwardedForHeaderFromConfiguredProxy(string $trustedProxies, string $expected): void
     {
         $objectManager = Bootstrap::getObjectManager();
-        $objectManager->get(MutableScopeConfigInterface::class)
-            ->setValue('salesblock/settings/trusted_proxies', $trustedProxies);
+        $scopeConfig = $objectManager->get(MutableScopeConfigInterface::class);
+        $scopeConfig->setValue('salesblock/settings/trusted_proxies', $trustedProxies);
+        $scopeConfig->setValue('salesblock/settings/trusted_proxies', $trustedProxies, ScopeInterface::SCOPE_STORE);
 
         /** @var HttpRequest $request */
         $request = $objectManager->get(RequestInterface::class);

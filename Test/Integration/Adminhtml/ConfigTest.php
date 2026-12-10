@@ -11,6 +11,7 @@ use Magento\Framework\Data\Form\FormKey;
 use Magento\Framework\Filesystem;
 use Magento\Framework\Filesystem\Directory\WriteInterface;
 use Magento\Framework\Message\MessageInterface;
+use Magento\Store\Model\ScopeInterface;
 use Magento\TestFramework\TestCase\AbstractBackendController;
 use Yireo\SalesBlock2ByGeo\Test\Stub\CountryDatabase;
 
@@ -53,7 +54,9 @@ class ConfigTest extends AbstractBackendController
     public function testConfigPageShowsAvailableDatabase(): void
     {
         $this->getVarDirectory()->writeFile(self::DATABASE, CountryDatabase::create());
-        $this->_objectManager->get(MutableScopeConfigInterface::class)->setValue(self::CONFIG_PATH, self::DATABASE);
+        $scopeConfig = $this->_objectManager->get(MutableScopeConfigInterface::class);
+        $scopeConfig->setValue(self::CONFIG_PATH, self::DATABASE);
+        $scopeConfig->setValue(self::CONFIG_PATH, self::DATABASE, ScopeInterface::SCOPE_STORE);
 
         $this->dispatch('backend/admin/system_config/edit/section/salesblock/');
 
