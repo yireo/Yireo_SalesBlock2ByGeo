@@ -41,6 +41,7 @@ class GeoDatabaseRuleTest extends TestCase
 
         $scopeConfig = $this->objectManager->get(MutableScopeConfigInterface::class);
         $scopeConfig->setValue('salesblock/settings/enabled', 1);
+        $scopeConfig->setValue('salesblock/settings/enabled', 1, ScopeInterface::SCOPE_STORE);
         $scopeConfig->setValue('salesblock/settings/geoip_country_database', self::DATABASE);
         $scopeConfig->setValue(
             'salesblock/settings/geoip_country_database',
@@ -99,11 +100,11 @@ class GeoDatabaseRuleTest extends TestCase
         $this->assertSame('Blocked ' . $ip . ' from GB', $match->getMessage());
     }
 
-    /**
-     * @magentoConfigFixture current_store salesblock/settings/enabled 0
-     */
     public function testDisabledSalesBlockDoesNotMatch(): void
     {
+        $scopeConfig = $this->objectManager->get(MutableScopeConfigInterface::class);
+        $scopeConfig->setValue('salesblock/settings/enabled', 0);
+        $scopeConfig->setValue('salesblock/settings/enabled', 0, ScopeInterface::SCOPE_STORE);
         $this->objectManager->get(CurrentIp::class)->setIp(CountryDatabase::KNOWN_IP);
         $this->objectManager->get(RuleProvider::class)->createRule('geo', 'GB', true);
 
