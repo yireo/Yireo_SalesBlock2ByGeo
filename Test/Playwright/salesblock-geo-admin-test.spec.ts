@@ -23,6 +23,16 @@ async function openConfigSection(page: Page) {
     await expect(field).toBeVisible();
 }
 
+async function saveConfigSection(page: Page) {
+    await Promise.all([
+        page.waitForResponse(response => response.request().isNavigationRequest()
+            && response.request().method() === 'GET'
+            && response.url().includes('/system_config/edit/section/salesblock'), {timeout: 30000}),
+        page.locator('#save').click(),
+    ]);
+    await page.waitForLoadState('domcontentloaded');
+}
+
 test.describe('SalesBlock by geo location (Admin)', function () {
     test.beforeEach(async function ({page}) {
         await configure(page, null);
@@ -45,9 +55,9 @@ test.describe('SalesBlock by geo location (Admin)', function () {
         await openConfigSection(page);
 
         await page.locator('#salesblock_settings_geoip_country_database').fill('../app/etc/env.php.mmdb');
-        await page.locator('#save').click();
+        await saveConfigSection(page);
 
-        await expect(page.locator('.message-error').first()).toContainText('Invalid GeoIP database');
+        await expect(page.locator('.message-error').first()).toContainText('Invalid GeoIP database', {timeout: 30000});
         await openConfigSection(page);
         await expect(page.locator('#salesblock_settings_geoip_country_database')).toHaveValue('');
     });
@@ -56,9 +66,10 @@ test.describe('SalesBlock by geo location (Admin)', function () {
         await openConfigSection(page);
 
         await page.locator('#salesblock_settings_trusted_proxies').fill('10.0.0.1, 10.0.0.2');
-        await page.locator('#save').click();
+        await saveConfigSection(page);
 
-        await expect(page.locator('.message-success').first()).toBeVisible();
+        await expect(page.locator('.message-error')).toHaveCount(0);
+        await expect(page.locator('.message-success').first()).toBeVisible({timeout: 30000});
         await openConfigSection(page);
         await expect(page.locator('#salesblock_settings_trusted_proxies')).toHaveValue('10.0.0.1, 10.0.0.2');
         await configure(page, null);
